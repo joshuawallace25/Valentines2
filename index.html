@@ -1,30 +1,183 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>For John</title>
-    <style>
-        body {
-            margin: 0;
-            height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background-color: #f5f5f5;
-            font-family: Arial, sans-serif;
-        }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Valentine's Message</title>
 
-        .message {
-            font-size: 32px;
-            font-weight: bold;
-            color: #333;
-        }
-    </style>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  font-family: 'Playfair Display', serif;
+  padding: 20px;
+}
+
+/* BOOK CONTAINER */
+.book {
+  width: 100%;
+  max-width: 360px;
+  height: 420px; /* Reduced height */
+  perspective: 1600px;
+  position: relative;
+  cursor: pointer;
+}
+
+/* COVER */
+.cover {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #b11226, #ff5f7e);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform-origin: left;
+  transition: transform 1.2s ease;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  backface-visibility: hidden;
+  padding: 30px 20px;
+  text-align: center;
+}
+
+.cover h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.2rem;
+  margin: 0;
+}
+
+.cover p {
+  margin-top: 10px;
+  font-size: 0.9rem;
+}
+
+.hint {
+  margin-top: 15px;
+  font-size: 0.8rem;
+  opacity: 0.9;
+}
+
+/* INSIDE PAGE */
+.pages {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #fffaf5;
+  border-radius: 18px;
+  padding: 22px 18px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  overflow-y: auto; /* Scroll if content is long */
+}
+
+/* TEXT STYLING */
+.title {
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.8rem;
+  color: #b11226;
+  text-align: center;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 0.85rem;
+  margin-bottom: 15px;
+  color: #7a2c2c;
+}
+
+.message {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #5a1a1a;
+}
+
+.message p {
+  margin-bottom: 12px;
+}
+
+.closing {
+  margin-top: 15px;
+  font-weight: 600;
+  text-align: right;
+  color: #b11226;
+}
+
+/* OPEN STATE */
+.book.open .cover {
+  transform: rotateY(-180deg);
+}
+
+.book.open .pages {
+  opacity: 1;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 480px) {
+  .book {
+    height: 70vh;
+    max-height: 480px;
+  }
+
+  .cover h1 {
+    font-size: 1.9rem;
+  }
+
+  .title {
+    font-size: 1.6rem;
+  }
+
+  .message {
+    font-size: 0.85rem;
+  }
+}
+</style>
 </head>
+
 <body>
+
+<div class="book" id="book">
+
+  <!-- COVER -->
+  <div class="cover">
+    <h1>My Love</h1>
+    <p>Happy Valentine's Day</p>
+    <div class="hint">Tap to open 💕</div>
+  </div>
+
+  <!-- INSIDE SINGLE PAGE -->
+  <div class="pages">
+    <div class="title">My Love</div>
+    <div class="subtitle">Happy Valentine's Day 💕</div>
+
     <div class="message">
-        This is for Winston
+      <p>Happy Valentine’s Day 💖 Wishing you a day filled with love, smiles, and good vibes. May your heart be light and your moments sweet today and always.</p>
+
+      <div class="closing">Happy Valentine’s Day❤️</div>
     </div>
+  </div>
+
+</div>
+
+<script>
+const book = document.getElementById('book');
+
+book.addEventListener('click', () => {
+  book.classList.toggle('open');
+});
+</script>
+
 </body>
 </html>
-
